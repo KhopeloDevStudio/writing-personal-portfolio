@@ -58,6 +58,124 @@
   min-width: 280px;
 }
 
+/* Cinematic Script Card Styling */
+.script-card {
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  height: 380px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.script-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+/* Dark cinematic gradient overlay over cover art */
+.script-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom, 
+    rgba(11, 15, 25, 0.85) 0%, 
+    rgba(11, 15, 25, 0.3) 40%, 
+    rgba(11, 15, 25, 0.95) 100%
+  );
+  z-index: 1;
+}
+
+/* Ensure card content sits above the background gradient */
+.script-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Top Header Row (Title Left, Format Type Right) */
+.card-header-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.script-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+  max-width: 70%;
+  line-height: 1.25;
+}
+
+.script-type {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+/* Bottom Footer Row (Genres Bottom-Left) */
+.card-footer-meta {
+  margin-top: auto;
+}
+
+.script-genres {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* Hover Logline Overlay */
+.script-overlay-logline {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(11, 15, 25, 0.95);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 3;
+  text-align: left;
+}
+
+.script-card:hover .script-overlay-logline {
+  opacity: 1;
+  visibility: visible;
+}
+
+.script-overlay-logline p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.read-hint {
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* Carousel Control Buttons */
 .carousel-btn {
   background-color: var(--bg-card);
   border: 1px solid var(--border);
@@ -187,9 +305,9 @@
 
 @media (max-width: 900px) {
   .carousel-track .script-card {
-    flex: 0 0 100%; /* Switch to 1 visible card on mobile */
+    flex: 0 0 100%;
   }
   .carousel-btn {
-    display: none; /* Use touch swipe on mobile */
+    display: none;
   }
 }

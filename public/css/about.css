@@ -1,0 +1,196 @@
+/* ==========================================
+   ABOUT PAGE SPECIFIC STYLES
+   ========================================== */
+.about-layout {
+  max-width: 1200px;
+  margin: 3rem auto 5rem;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.about-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.about-hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.about-hero .subtitle {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+}
+
+/* Two-Column Bio Layout */
+.bio-container {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 3.5rem;
+  align-items: start;
+}
+
+/* Sidebar Profile Card & Photo */
+.bio-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 100px;
+}
+
+.writer-photo-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  text-align: center;
+}
+
+.writer-img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid var(--border);
+}
+
+.writer-badge-info {
+  padding: 1.25rem;
+}
+
+.writer-badge-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.writer-title-tag {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Quick Stats Box */
+.quick-stats-box {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.quick-stats-box h4 {
+  font-size: 0.95rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.quick-stats-box p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.stats-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1rem 0;
+}
+
+.quick-stats-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.quick-stats-box li {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.quick-stats-box li::before {
+  content: '•';
+  color: var(--accent);
+  position: absolute;
+  left: 0;
+}
+
+/* Detailed Text Column */
+.bio-text {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 3rem;
+}
+
+.bio-text h3 {
+  font-size: 1.35rem;
+  color: var(--text-main);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+}
+
+.bio-text h3:first-of-type {
+  margin-top: 0;
+}
+
+.bio-text p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+/* Call to Action Buttons inside About */
+.about-cta {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.cta-secondary-button {
+  background-color: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  display: inline-block;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cta-secondary-button:hover {
+  background-color: var(--accent);
+  color: var(--bg-primary);
+}
+
+/* Responsive Viewports */
+@media (max-width: 968px) {
+  .bio-container {
+    grid-template-columns: 1fr;
+  }
+  .bio-sidebar {
+    position: static;
+  }
+  .writer-img {
+    height: 400px;
+  }
+  .bio-text {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .about-cta {
+    flex-direction: column;
+  }
+}

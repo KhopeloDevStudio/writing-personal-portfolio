@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Script Details | Thato's Writing Portfolio</title>
+  <link href="./css/global.css" rel="stylesheet">
+  <link href="./css/script-detail.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header>
+    <a class="web-title" href="index.html">Thato's Writing Portfolio</a>
+    <nav class="nav-menu">
+      <a href="about.html">About Me</a>
+      <a href="projects.html">My Projects</a>
+      <a href="contact.html">Contact Me</a>
+    </nav>
+  </header>
+
+  <main class="detail-container">
+    <!-- Top Metadata & Cover Card Section -->
+    <section class="detail-hero">
+      <div class="detail-cover-card"></div>
+      <div class="detail-info">
+        <div class="script-meta-badge-row" id="script-genre">
+          <!-- Populated dynamically -->
+        </div>
+        <h1 id="script-title">Loading Script...</h1>
+        <p class="detail-logline" id="script-logline"></p>
+        
+        <!-- Primary Action Button (Conditional via JS) -->
+        <div id="action-btn-container"></div>
+      </div>
+    </section>
+
+    <!-- Full Description Section -->
+    <section class="detail-description">
+      <h2>Synopsis & Overview</h2>
+      <p id="script-full-desc"></p>
+    </section>
+
+    <!-- Multi-Script / Episode List Section (Shown/Hidden dynamically) -->
+    <section class="episode-list-section" id="episode-section" style="display: none;">
+      <h2>Episodes & Scripts</h2>
+      <div class="episode-cards-stack">
+        <!-- Populated dynamically via detail.js -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 Thato [Last Name]. All rights reserved.</p>
+      <p class="legal-disclaimer">
+        All original screenplays, pilots, and treatments are protected under the South African Copyright Act.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./js/global.js"></script>
+  <script src="./js/script-detail.js"></script>
+</body>
+</html>
