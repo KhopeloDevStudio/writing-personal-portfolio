@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inquiries Inbox | Admin Suite</title>
+    <link href="./css/admin-global.css" rel="stylesheet" />
+    <link href="./css/inquiries.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="admin-shell">
+      <!-- Left Navigation Sidebar -->
+      <aside class="admin-sidebar">
+        <div>
+          <div class="sidebar-brand">
+            <span class="brand-title">Thato's Studio</span>
+            <span class="brand-subtitle">Admin Suite</span>
+          </div>
+
+          <nav class="sidebar-nav" aria-label="Admin Navigation">
+            <span class="nav-section-label">Overview</span>
+            <a href="dashboard.html" class="sidebar-link" data-page="dashboard.html">
+              <span>Dashboard</span>
+            </a>
+
+            <span class="nav-section-label">Screenplays</span>
+            <a href="add-script.html" class="sidebar-link" data-page="add-script.html">
+              <span>Add Script</span>
+            </a>
+            <a href="manage-scripts.html" class="sidebar-link" data-page="manage-scripts.html">
+              <span>Manage Scripts</span>
+              <span class="nav-badge" id="sidebar-script-count">--</span>
+            </a>
+
+            <span class="nav-section-label">Client Comms</span>
+            <a href="inquiries.html" class="sidebar-link" data-page="inquiries.html">
+              <span>Inquiries</span>
+              <span class="nav-badge" id="sidebar-unread-count">0</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <a href="../public/index.html" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+            View Live Portfolio
+          </a>
+          <button type="button" class="btn btn-danger btn-sm" data-logout-btn>
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="admin-main-wrapper">
+        <header class="admin-topbar">
+          <div class="topbar-left">
+            <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+              &#9776;
+            </button>
+            <h1 class="topbar-page-title">Inquiries Inbox</h1>
+          </div>
+
+          <div class="topbar-right">
+            <span class="admin-user-pill">Admin Session</span>
+            <button type="button" id="mark-all-read-btn" class="btn btn-secondary btn-sm">
+              Mark All Read
+            </button>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <!-- Filter & Search Bar -->
+          <section class="admin-card inbox-toolbar">
+            <div class="inbox-toolbar-row">
+              <input
+                type="search"
+                id="inquiry-search-input"
+                class="form-control inbox-search"
+                placeholder="Search sender, company, email, or message..."
+                aria-label="Search inquiries"
+              />
+
+              <div class="inbox-tabs" role="group" aria-label="Filter inquiries">
+                <button type="button" class="inbox-tab active" data-tab="all">All</button>
+                <button type="button" class="inbox-tab" data-tab="unread">Unread</button>
+                <button type="button" class="inbox-tab" data-tab="script-request">Script Requests</button>
+                <button type="button" class="inbox-tab" data-tab="representation">Representation</button>
+              </div>
+            </div>
+
+            <div class="inbox-toolbar-meta">
+              <span id="inquiries-count-label">Loading inquiries...</span>
+              <span id="inquiries-sync-note"></span>
+            </div>
+          </section>
+
+          <!-- Split View: Message List + Reader Pane -->
+          <section class="inbox-split-grid">
+            <div class="admin-card inbox-list-card">
+              <div id="inquiries-list" class="inquiries-list">
+                <p class="empty-state">Loading messages...</p>
+              </div>
+            </div>
+
+            <div class="admin-card inbox-reader-card" id="inquiry-reader-pane">
+              <div class="reader-empty-state">
+                <h3>Select an Inquiry</h3>
+                <p>Choose a message on the left to inspect full contact details and read the inquiry.</p>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="./js/admin-global.js"></script>
+    <script src="./js/inquiries.js"></script>
+  </body>
+</html>

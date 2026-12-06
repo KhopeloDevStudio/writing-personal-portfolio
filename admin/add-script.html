@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Script | Admin Suite</title>
+    <link href="./css/admin-global.css" rel="stylesheet" />
+    <link href="./css/add-script.css" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="admin-shell">
+      <!-- Left Navigation Sidebar -->
+      <aside class="admin-sidebar">
+        <div>
+          <div class="sidebar-brand">
+            <span class="brand-title">Thato's Studio</span>
+            <span class="brand-subtitle">Admin Suite</span>
+          </div>
+
+          <nav class="sidebar-nav" aria-label="Admin Navigation">
+            <span class="nav-section-label">Overview</span>
+            <a href="dashboard.html" class="sidebar-link" data-page="dashboard.html">
+              <span>Dashboard</span>
+            </a>
+
+            <span class="nav-section-label">Screenplays</span>
+            <a href="add-script.html" class="sidebar-link" data-page="add-script.html">
+              <span>Add Script</span>
+            </a>
+            <a href="manage-scripts.html" class="sidebar-link" data-page="manage-scripts.html">
+              <span>Manage Scripts</span>
+              <span class="nav-badge" id="sidebar-script-count">--</span>
+            </a>
+
+            <span class="nav-section-label">Client Comms</span>
+            <a href="inquiries.html" class="sidebar-link" data-page="inquiries.html">
+              <span>Inquiries</span>
+              <span class="nav-badge" id="sidebar-unread-count">0</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <a href="../public/index.html" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
+            View Live Portfolio
+          </a>
+          <button type="button" class="btn btn-danger btn-sm" data-logout-btn>
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="admin-main-wrapper">
+        <header class="admin-topbar">
+          <div class="topbar-left">
+            <button type="button" class="mobile-menu-btn" aria-label="Toggle navigation menu">
+              &#9776;
+            </button>
+            <h1 class="topbar-page-title">Add Script</h1>
+          </div>
+
+          <div class="topbar-right">
+            <span class="admin-user-pill">Admin Session</span>
+            <a href="manage-scripts.html" class="btn btn-secondary btn-sm">Back to Archive</a>
+          </div>
+        </header>
+
+        <main class="admin-content">
+          <div class="add-script-layout">
+            <!-- Left / Main Form Column -->
+            <form id="add-script-form" class="admin-card add-script-form">
+              <div class="form-section-header">
+                <h2>Script Details</h2>
+                <p>Publish a single screenplay or a multi-episode series to the portfolio.</p>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="script-title">Script / Series Title *</label>
+                  <input
+                    type="text"
+                    id="script-title"
+                    name="title"
+                    class="form-control"
+                    placeholder="e.g., The Red Horizon"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="script-type">Format Type *</label>
+                  <select id="script-type" name="type" class="form-control" required>
+                    <option value="" disabled selected>Select format...</option>
+                    <option value="Feature Film">Feature Film (Single Script)</option>
+                    <option value="Short Film">Short Film (Single Script)</option>
+                    <option value="TV Pilot">TV Pilot (Multi-Episode)</option>
+                    <option value="Web Series">Web Series (Multi-Episode)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="script-genres">Genres *</label>
+                  <input
+                    type="text"
+                    id="script-genres"
+                    name="genres"
+                    class="form-control"
+                    placeholder="e.g., Drama &bull; Sci-Fi"
+                    required
+                  />
+                  <span class="form-hint">Shown at the bottom-left of the script card.</span>
+                </div>
+
+                <div class="form-group">
+                  <label for="script-cover">Cover Image Path or URL</label>
+                  <input
+                    type="text"
+                    id="script-cover"
+                    name="cover"
+                    class="form-control"
+                    placeholder="./images/covers/red-horizon-cover.jpg"
+                  />
+                  <span class="form-hint">Used as the card background and detail cover art.</span>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="script-logline">Logline *</label>
+                  <textarea
+                    id="script-logline"
+                    name="logline"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Concise 1-2 sentence hook revealed on card hover..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                  <label for="script-synopsis">Full Synopsis &amp; Overview *</label>
+                  <textarea
+                    id="script-synopsis"
+                    name="synopsis"
+                    class="form-control"
+                    rows="5"
+                    placeholder="Detailed story breakdown, themes, and character stakes for script-detail.html..."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+
+              <!-- Single Script Input (Feature Film / Short Film) -->
+              <div id="single-script-panel" class="format-conditional-panel">
+                <h3>Single Screenplay Source</h3>
+                <div class="form-group">
+                  <label for="single-script-url">Script Document / Reader Link or Slug</label>
+                  <input
+                    type="text"
+                    id="single-script-url"
+                    name="scriptSource"
+                    class="form-control"
+                    placeholder="e.g., reader.html?script=neon-echoes-full or https://..."
+                  />
+                </div>
+              </div>
+
+              <!-- Multi-Episode Builder (TV Pilot / Web Series) -->
+              <div id="episodes-panel" class="format-conditional-panel" style="display: none;">
+                <div class="episodes-header">
+                  <div>
+                    <h3>Episodes &amp; Scripts</h3>
+                    <p class="form-hint">Visitors will start with Episode 1 or select any episode on the detail page.</p>
+                  </div>
+                  <button type="button" id="add-episode-btn" class="btn btn-secondary btn-sm">
+                    + Add Episode
+                  </button>
+                </div>
+
+                <div id="episodes-list" class="episodes-list"></div>
+              </div>
+
+              <!-- Homepage Feature Toggle -->
+              <div class="feature-toggle-box">
+                <label class="checkbox-label" for="script-featured">
+                  <input type="checkbox" id="script-featured" name="featured" />
+                  <span>Feature this script in the homepage carousel</span>
+                </label>
+                <span class="form-hint">Highlighted scripts appear on index.html as well as projects.html.</span>
+              </div>
+
+              <!-- Form Actions -->
+              <div class="form-actions">
+                <button type="reset" id="reset-form-btn" class="btn btn-secondary">Clear Form</button>
+                <button type="submit" id="submit-script-btn" class="btn btn-primary">Publish Script</button>
+              </div>
+            </form>
+
+            <!-- Right Column: Live Card Preview -->
+            <aside class="preview-column">
+              <div class="admin-card preview-sticky">
+                <span class="preview-heading">Live Card Preview</span>
+
+                <article class="preview-script-card" id="live-card-preview">
+                  <div class="preview-card-top">
+                    <h3 class="preview-card-title" id="preview-title">Untitled Script</h3>
+                    <span class="preview-card-type" id="preview-type">Format</span>
+                  </div>
+                  <div class="preview-card-bottom">
+                    <span class="preview-card-genres" id="preview-genres">Genre &bull; Genre</span>
+                  </div>
+                </article>
+
+                <div class="preview-logline-box">
+                  <strong>Hover Logline Preview</strong>
+                  <p id="preview-logline">
+                    Your logline will appear when visitors hover over the card on the portfolio.
+                  </p>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="./js/admin-global.js"></script>
+    <script src="./js/add-script.js"></script>
+  </body>
+</html>
